@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Mood Detection</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcamjs/1.0.26/webcam.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark">
+    <div class="dark-overlay"></div>
+    <div class="center-box">
+
+        <h1 class="gold">📸 Capture Mood</h1>
+
+        <!-- CAMERA FEED -->
+        <div id="camera"></div>
+
+        <!-- TEXT BELOW CAMERA -->
+        <p class="instruction-text">
+            Align your face and click below
+        </p>
+
+        <!-- CAPTURE BUTTON BELOW CAMERA -->
+        <button class="btn" onclick="capture()">Capture Emotion</button>
+
+        <a href="/" class="nav-link">← Back to Home</a>
+
+        <!-- HIDDEN FORM FOR FLASK -->
+        <form id="sendForm" action="/capture" method="POST" style="display:none;">
+            <input type="hidden" name="image_data" id="image_data">
+        </form>
+
+    </div>
+
+    <script>
+        Webcam.set({
+            width: 500,
+            height: 380,
+            image_format: 'jpeg',
+            jpeg_quality: 90,
+            constraints: {
+                facingMode: "user"
+            }
+        });
+        Webcam.attach('#camera');
+
+        function capture() {
+            Webcam.snap(function (data_uri) {
+                document.getElementById('image_data').value = data_uri;
+                document.getElementById('sendForm').submit();
+            });
+        }
+    </script>
+</body>
+</html>

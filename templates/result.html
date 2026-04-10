@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark">
+<div class="dark-overlay"></div>
+<div class="center-box">
+    <h1 class="gold">Your Mood: {{ mood }}</h1>
+    
+    {% if songs %}
+    <div class="song-card">
+        <h2 class="gold" style="margin-bottom: 0.5rem;">Recommended Track</h2>
+        <p class="song-name">{{ songs[0][0] }}</p>
+        <audio controls autoplay>
+            <source src="/static/{{ songs[0][1] }}" type="audio/mpeg">
+        </audio>
+    </div>
+    {% else %}
+        <p style="margin: 2rem 0; color: #ff5555;">No song available for this mood.</p>
+    {% endif %}
+
+    <a href="/" class="btn">Go Home</a>
+    <a href="/camera" class="nav-link">Try Again</a>
+</div>
+</body>
+</html>
